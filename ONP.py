@@ -11,8 +11,8 @@ def zamien_na_onp(tekst):
 
     while i < len(tekst): #dopóki koniec tekstu (pętla główna)
         znak = tekst[i] # znak na pozycji
-        if znak in "0123456789.":
-            if not oczek_liczby: 
+        if znak in "0123456789.": 
+            if not oczek_liczby: #jeśli nie oczekuje liczby, a jest liczba
                 raise ValueError("Brakuje operatora.") 
             liczba = "" #tworzenie liczby z znakow
             while i < len(tekst) and tekst[i] in "0123456789.": #zbieranie znakow do liczby
@@ -24,7 +24,7 @@ def zamien_na_onp(tekst):
             oczek_liczby = False # nie czeka na liczbe
             continue #(następne powtorzenie petli)
 
-        elif znak == "(":
+        elif znak == "(": 
             if oczek_liczby == False: #gdy nie czeka na liczbe, a jest nawias otwierający
                 raise ValueError("Brakuje operatora przed nawiasem.")
             stos.append(znak)
@@ -66,8 +66,8 @@ def zamien_na_onp(tekst):
         raise ValueError("Wyrazenie jest niedokonczone.")
 
     while len(stos) > 0: #dopóki stos nie pusty
-        operator = stos.pop() #ostatni znak zdjecie
-        if operator == "(":
+        operator = stos.pop() #ostatni znak z stosu
+        if operator == "(": #jeśli ( to brak ")"
             raise ValueError("Brakuje nawiasu zamykajacego.")
         onp.append(operator)#dodanie operatora do ONP
     return onp 
