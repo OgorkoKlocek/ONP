@@ -98,12 +98,15 @@ def oblicz_onp(onp):
     return stos[0]# zwraca pierwszy element stosu, który jest wynikiem końcowym
 
 def start():
-    tekst = input("Podaj wyrazenie: ")
-    try:
-        onp = zamien_na_onp(tekst)
-        print("Postac ONP:", " ".join(onp))
-        wynik = oblicz_onp(onp)
-        print("Wynik:", wynik)
-    except ValueError as blad:
-        print("Blad:", blad)
+    while True:
+        tekst = input("Podaj wyrazenie: ")
+        if tekst.strip().lower() == "koniec":
+            break  
+        try:
+            onp = zamien_na_onp(tekst)
+            print("Postac ONP:", " ".join(onp))
+            wynik = oblicz_onp(onp)
+            print("Wynik:", wynik)
+        except ValueError as blad:
+            print("Blad:", blad)
 start()
